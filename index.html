@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshi Srivastava | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:"Poppins", sans-serif;
+      background:#0b1120;
+      color:#f1f5f9;
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:rgba(11,17,32,0.85);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    nav{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 20px;
+    }
+
+    .logo{
+      font-size:1.3rem;
+      font-weight:700;
+      color:#60a5fa;
+      letter-spacing:0.5px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:24px;
+      list-style:none;
+      font-size:0.95rem;
+    }
+
+    .nav-links a{
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#60a5fa;
+    }
+
+    section{
+      max-width:1100px;
+      margin:auto;
+      padding:100px 20px;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      align-items:center;
+      gap:40px;
+    }
+
+    .hero h1{
+      font-size:3rem;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .hero h1 span{
+      color:#60a5fa;
+    }
+
+    .hero h2{
+      font-size:1.3rem;
+      color:#cbd5e1;
+      font-weight:500;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      max-width:600px;
+      margin-bottom:28px;
+    }
+
+    .btns{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 22px;
+      border-radius:10px;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:#2563eb;
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:#1d4ed8;
+      transform:translateY(-2px);
+    }
+
+    .btn-outline{
+      border:1px solid #60a5fa;
+      color:#60a5fa;
+    }
+
+    .btn-outline:hover{
+      background:#60a5fa;
+      color:#0b1120;
+      transform:translateY(-2px);
+    }
+
+    .hero-image{
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:320px;
+      height:320px;
+      border-radius:24px;
+      object-fit:cover;
+      border:3px solid rgba(96,165,250,0.4);
+      box-shadow:0 20px 60px rgba(37,99,235,0.25);
+    }
+
+    .section-title{
+      font-size:2rem;
+      margin-bottom:14px;
+      color:#60a5fa;
+    }
+
+    .section-sub{
+      color:#cbd5e1;
+      margin-bottom:30px;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:28px;
+    }
+
+    .card{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .card h3{
+      margin-bottom:12px;
+      color:#e5e7eb;
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:16px;
+    }
+
+    .skill{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.08);
+      padding:18px;
+      border-radius:14px;
+      text-align:center;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .skill:hover{
+      transform:translateY(-4px);
+      border-color:#60a5fa;
+    }
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:22px;
+    }
+
+    .project-card{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .project-card:hover{
+      transform:translateY(-6px);
+      border-color:#60a5fa;
+    }
+
+    .project-image{
+      height:170px;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+    }
+
+    .project-content{
+      padding:22px;
+    }
+
+    .project-content h3{
+      margin-bottom:10px;
+    }
+
+    .project-content p{
+      color:#cbd5e1;
+      margin-bottom:16px;
+      font-size:0.95rem;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .tag{
+      background:#1e3a8a;
+      color:#dbeafe;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:0.8rem;
+    }
+
+    .timeline{
+      display:grid;
+      gap:18px;
+    }
+
+    .timeline-item{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.08);
+      border-left:4px solid #60a5fa;
+      border-radius:14px;
+      padding:20px;
+    }
+
+    .timeline-item h3{
+      margin-bottom:6px;
+    }
+
+    .timeline-item .meta{
+      color:#93c5fd;
+      font-size:0.9rem;
+      margin-bottom:10px;
+    }
+
+    .contact{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:28px;
+    }
+
+    .contact-info{
+      display:grid;
+      gap:14px;
+    }
+
+    .contact-item{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:14px;
+      padding:18px;
+    }
+
+    .contact-item h4{
+      margin-bottom:6px;
+      color:#e5e7eb;
+    }
+
+    form{
+      display:grid;
+      gap:14px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.1);
+      background:#0f172a;
+      color:white;
+      font-family:inherit;
+    }
+
+    textarea{
+      min-height:140px;
+      resize:vertical;
+    }
+
+    footer{
+      text-align:center;
+      padding:26px;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width:900px){
+      .hero,
+      .about,
+      .contact{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero p{
+        margin:auto auto 28px;
+      }
+
+      .btns{
+        justify-content:center;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Priyanshi.</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Hi, I'm <span>Priyanshi Srivastava</span></h1>
+    <h2>BCA Student | Frontend Developer | Aspiring Software Engineer</h2>
+    <p>
+      I am a Bachelor of Computer Applications student at the Institute of Technology and Management,
+      GIDA Gorakhpur, passionate about web development, frontend engineering, and building modern,
+      user-friendly digital experiences. I enjoy transforming ideas into responsive and visually
+      appealing websites while continuously learning new technologies.
+    </p>
+
+    <div class="btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="profile.jpg.jpeg" alt="Priyanshi Srivastava">
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <p class="section-sub">
+    A motivated BCA student with hands-on experience in frontend development, JAVA Development and academic software projects.
+  </p>
+
+  <div class="about">
+    <div class="card">
+      <h3>Professional Summary</h3>
+      <p>
+        I have worked on responsive web interfaces, JavaScript-based applications, Core JAVA development and AI-related
+        academic projects including Deepfake Face and Speech Detection. My goal is to become a software
+        engineer who builds scalable, accessible, and impactful technology solutions.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Education</h3>
+      <p><strong>Bachelor of Computer Applications (BCA)</strong></p>
+      <p>Institute of Technology and Management, GIDA Gorakhpur</p>
+      <p>5th Semester</p>
+      <p>Focused on programming, databases, web development, and software engineering.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="section-sub">Technologies and tools I have worked with during my coursework and projects.</p>
+
+  <div class="skills">
+    <div class="skill">HTML5</div>
+    <div class="skill">CSS3</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Python</div>
+    <div class="skill">Core JAVA</div>
+    <div class="skill">SQL</div>
+    <div class="skill">Responsive Design</div>
+    <div class="skill">Flexbox & Grid</div>
+    <div class="skill">DOM Manipulation</div>
+    <div class="skill">Media Queries</div>
+    <div class="skill">Git & GitHub</div>
+    <div class="skill">MS Word & Excel</div>
+    <div class="skill">Tech articles</div>
+    <div class="skill">Great Communication</div>
+    <div class="skill">VS Code</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-sub">Some of the projects that reflect my frontend and software development skills.</p>
+
+  <div class="projects">
+
+    <div class="project-card">
+      <div class="project-image"></div>
+      <div class="project-content">
+        <h3>Deepfake Face & Speech Detection</h3>
+        <p>
+          Developed an AI-based detection system capable of identifying manipulated faces and synthetic
+          speech using machine learning concepts, image processing techniques, and Python libraries.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">CNN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image"></div>
+      <div class="project-content">
+        <h3>Personal Portfolio Website</h3>
+        <p>
+          Designed and developed a fully responsive portfolio website with modern UI, smooth navigation,
+          professional typography, and optimized layouts for desktop and mobile devices.
+        </p>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+    <!-- AI Health Analyzer -->
+<div class="project-card">
+  <div class="project-image"></div>
+  <div class="project-content">
+    <h3>AI Health Analyzer</h3>
+    <p>
+      Developed an AI-powered health analysis system that evaluates user symptoms
+      and health data to generate basic health insights and reports. The project
+      focuses on data analysis, predictive logic, and a simple user-friendly interface.
+    </p>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">Data Analysis</span>
+      <span class="tag">AI</span>
+    </div>
+  </div>
+</div>
+
+<!-- Responsive Image Gallery -->
+<div class="project-card">
+  <div class="project-image"></div>
+  <div class="project-content">
+    <h3>Responsive Image Gallery</h3>
+    <p>
+      Designed a fully responsive image gallery with a clean grid layout,
+      hover effects, smooth transitions, and optimized performance across
+      desktop, tablet, and mobile devices.
+    </p>
+    <div class="tags">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">Responsive Design</span>
+      <span class="tag">Media Queries</span>
+    </div>
+  </div>
+</div>
+
+<!-- Modern Calculator -->
+<div class="project-card">
+  <div class="project-image"></div>
+  <div class="project-content">
+    <h3>Modern Calculator</h3>
+    <p>
+      Built a sleek and interactive calculator with support for arithmetic
+      operations, real-time calculations, keyboard input handling, and a
+      modern responsive user interface.
+    </p>
+    <div class="tags">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">DOM</span>
+    </div>
+  </div>
+</div>
+
+    <div class="project-card">
+      <div class="project-image"></div>
+      <div class="project-content">
+        <h3>Smart Learning & Campus Management System</h3>
+        <p>
+          Created a web-based academic management system for handling student records, learning resources,
+          attendance, and campus-related operations through an organized digital interface.
+        </p>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="section-title">Experience & Certifications</h2>
+  <p class="section-sub">Practical learning through internships and technical achievements.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h3>Frontend Development Intern</h3>
+      <div class="meta">Code Alpha | 2026</div>
+      <p>
+        Built responsive web interfaces, implemented modern layouts using Flexbox and CSS Grid,
+        developed interactive JavaScript features, and optimized websites for multiple screen sizes.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Technical Article Publication</h3>
+      <div class="meta">Deepfake Detection Technology</div>
+      <p>
+        Published a technical article explaining deepfake face and speech detection methods,
+        convolutional neural networks, and AI-based media authentication techniques.
+      </p>
+    </div>
+    <div class="timeline-item">
+      <h3>Technical Article Publication</h3>
+      <div class="meta">Deepfake Detection Technology</div>
+      <p>
+        Published a technical article explaining deepfake face and speech detection methods,
+        convolutional neural networks, and AI-based media authentication techniques.
+      </p>
+    </div>
+    
+    <div class="timeline-item">
+      <h3>Web Development & Programming</h3>
+      <div class="meta">Academic & Personal Projects</div>
+      <p>
+        Completed multiple frontend projects including image galleries, calculators, portfolio websites,
+        and software engineering assignments involving HTML, CSS, JavaScript, Python, Java, and SQL.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <p class="section-sub">I'm open to internships, freelance opportunities, and software development collaborations.</p>
+
+  <div class="contact">
+
+    <div class="contact-info">
+
+      <div class="contact-item">
+        <h4>Email</h4>
+        <p>priyanshisrivastava697@gmail.com</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>Phone</h4>
+        <p>+91 9219467783</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>Location</h4>
+        <p>Gorakhpur, Uttar Pradesh, India</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>LinkedIn</h4>
+        <p>https://www.linkedin.com/in/priyanshi-srivastava-bb6a36421</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>GitHub</h4>
+        <p>https://github.com/priyanshi02-lyt</p>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Priyanshi Srivastava. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
